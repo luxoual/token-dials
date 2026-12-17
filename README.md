@@ -39,17 +39,12 @@ javascript:(()=>{if(window.TokenDials)return TokenDials.toggle();const s=documen
 
 Strict Content-Security-Policy pages block this; use the extension.
 
-**Applying changes (optional skill)**
+**Applying changes**
 
-```bash
-ln -s "$PWD/skill/token-dials" ~/.claude/skills/token-dials
-```
-
-The panel's **Copy for agent** output already works pasted into any agent.
-The skill just makes it more careful: paste it and say "apply these token changes". The skill finds
-each token's definition (CSS, Tailwind v4 `@theme`, SCSS, JS/TS objects or
-tokens.json), keeps the file's color format (hex or oklch), changes only the
-listed tokens and checks the result.
+Open the Changes tab, click **Copy for agent**, and paste it into any coding
+agent. The prompt carries the old/new values, which file defines each token,
+what else depends on them, and rules (keep the file's hex/oklch format, touch
+nothing else).
 
 ## Keys
 
@@ -92,7 +87,6 @@ node scripts/make-icons.js   # regenerate extension icons (no deps)
 | `src/ui/panel.js`, `styles.js` | The overlay, in a Shadow DOM so page CSS and panel CSS never mix |
 | `src/index.js` | Entry point: `window.TokenDials` |
 | `extension/` | Chrome MV3 extension that injects the bundle into the page (main world) on click |
-| `skill/token-dials/` | Claude Code skill: set up the panel in a project and apply an export |
 | `demo/index.html` | Test page |
 
 See `SPEC.md` for the full design.

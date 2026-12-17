@@ -27,7 +27,6 @@ src/ui/panel.js     the overlay (shadow DOM), mount()/unmount()
 src/ui/styles.js    panel CSS as a string
 src/index.js        entry: window.TokenDials = { open, close, toggle }
 extension/          Chrome MV3 extension (loads dist/token-dials.js)
-skill/              Claude Code skill: install panel in a project + apply an export
 demo/index.html     test page using the portfolio token system
 test/*.test.js      node:test tests (run: node --test test/)
 ```
