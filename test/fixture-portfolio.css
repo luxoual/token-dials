@@ -1,0 +1,406 @@
+@import "tailwindcss";
+
+/* Fonts are loaded via Next.js localFont in src/lib/fonts.ts */
+
+@theme {
+  /* Semantic */ 
+  --spacing-control-sm: --spacing(11);
+  --spacing-control-md: --spacing(12);
+  --spacing-control-lg: --spacing(13);
+
+  --spacing-control-px-sm: --spacing(2);
+  --spacing-control-px-md: --spacing(3);
+  --spacing-control-px-lg: --spacing(4);
+
+  --radius-control-sm: --spacing(4);
+  --radius-control-md: --spacing(4);
+  --radius-control-lg: --spacing(4);
+
+  --border-width-control: 0.1rem;
+  --border-style-control: solid;
+
+  --opacity-disabled: 40%;
+
+  --text-color-error: var(--color-red-200);
+  --text-color-default: var(--color-neutral-100);
+  --background-color-page: var(--color-neutral-900);
+  --background-color-primary: var(--color-neutral-100);
+  --background-color-primary-hover: var(--color-neutral-200);
+  --background-color-primary-active: var(--color-neutral-300);
+  --text-color-primary: var(--color-neutral-900);
+  --border-color-primary: var(--color-neutral-100);
+  --border-color-primary-hover: var(--color-neutral-200);
+  --border-color-primary-active: var(--color-neutral-300);
+  --background-color-secondary: var(--color-neutral-900);
+  --background-color-secondary-hover: var(--color-neutral-800);
+  --background-color-secondary-active: var(--color-neutral-700);
+  --text-color-secondary: var(--color-neutral-100);
+  --border-color-secondary: var(--color-neutral-100);
+  --border-color-secondary-hover: var(--color-neutral-200);
+  --border-color-secondary-active: var(--color-neutral-300);
+  --background-color-danger-muted: var(--color-red-50);
+  --background-color-danger-emphasis: var(--color-red-500);
+  --background-color-danger-emphasis-hover: var(--color-red-600);
+  --background-color-danger-emphasis-active: var(--color-red-700);
+  --text-color-danger: var(--color-red-50);
+  --border-color-danger: var(--color-red-400);
+  --border-color-danger-hover: var(--color-red-500);
+  --border-color-danger-active: var(--color-red-600);
+  --background-color-ghost: transparent;
+  --background-color-ghost-hover: color-mix(in oklch, currentColor 12%, transparent);
+  --background-color-ghost-active: color-mix(in oklch, currentColor 20%, transparent);
+  --text-color-ghost: var(--color-neutral-100);
+  --border-color-ghost: transparent;
+
+  /* Brand aliases → closest Figma palette shade (previous values in comments) */
+  --color-brand-black: var(--color-neutral-900);      /* was #00000D */
+  --color-brand-light-blue: var(--color-neutral-100); /* was #CCDCFF */
+  --color-pal-light-blue: var(--color-blue-300);      /* was #5F8EEF */
+  --color-pal-dark-blue: var(--color-blue-600);       /* was #1245AD */
+
+  /* Palette scales (from Figma "Portfolio - Personal Brand" variables) */
+  --color-neutral-50: #f0f5ff;
+  --color-neutral-100: #c4d8fd;
+  --color-neutral-200: #98bafc;
+  --color-neutral-300: #829dd4;
+  --color-neutral-400: #6d82ab;
+  --color-neutral-500: #596884;
+  --color-neutral-600: #454e61;
+  --color-neutral-700: #303642;
+  --color-neutral-800: #1d2026;
+  --color-neutral-900: #0a0b0e;
+  --color-neutral-950: #010101;
+
+  --color-red-50: #fee9e6;
+  --color-red-100: #fdc4be;
+  --color-red-200: #fc9c94;
+  --color-red-300: #eb7b74;
+  --color-red-400: #d25f59;
+  --color-red-500: #b74441;
+  --color-red-600: #9b2c2c;
+  --color-red-700: #7d1318;
+  --color-red-800: #5b050c;
+  --color-red-900: #390205;
+  --color-red-950: #1a0001;
+
+  --color-yellow-50: #feeebc;
+  --color-yellow-100: #ead38a;
+  --color-yellow-200: #d2b866;
+  --color-yellow-300: #bb9e41;
+  --color-yellow-400: #a28517;
+  --color-yellow-500: #866d11;
+  --color-yellow-600: #6b570c;
+  --color-yellow-700: #514107;
+  --color-yellow-800: #392d03;
+  --color-yellow-900: #221a01;
+  --color-yellow-950: #0d0900;
+
+  --color-green-50: #c8fed5;
+  --color-green-100: #a6e6b6;
+  --color-green-200: #87cd99;
+  --color-green-300: #67b57e;
+  --color-green-400: #499c64;
+  --color-green-500: #2c834c;
+  --color-green-600: #0f6b37;
+  --color-green-700: #095128;
+  --color-green-800: #04391a;
+  --color-green-900: #02220d;
+  --color-green-950: #000d03;
+
+  --color-blue-50: #e5effe;
+  --color-blue-100: #bbd6fd;
+  --color-blue-200: #91bcfc;
+  --color-blue-300: #6ca1f1;
+  --color-blue-400: #5088da;
+  --color-blue-500: #376fc0;
+  --color-blue-600: #2057a4;
+  --color-blue-700: #0b4087;
+  --color-blue-800: #032b62;
+  --color-blue-900: #01193e;
+  --color-blue-950: #00081d;
+
+  /* Font Families */
+  --font-markl: var(--font-markl), monospace;
+  --font-ethos: var(--font-ethos), sans-serif;
+  
+  /* Dimensions */
+  --width-500: 500px;
+  --width-1216: 1216px;
+  --height-500: 500px;
+  --max-width-1216: 1216px;
+
+  --breakpoint-laptop: 1440px;
+}
+
+:root {
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 0, 0, 0;
+  --background-end-rgb: 0, 0, 0;
+}
+
+@layer base {
+  body, button {
+    cursor: url('/cursors/UserCursor.png'), auto;
+  }
+
+  input:disabled, button:disabled, textarea:disabled, input[aria-disabled="true"], button[aria-disabled="true"], textarea[aria-disabled="true"]  {
+    cursor: not-allowed;
+  }
+
+  [data-size="sm"] {
+    --control-h: var(--spacing-control-sm);
+    --padding-x: var(--spacing-control-px-sm);
+    --radius-control: var(--radius-control-sm);
+  }
+
+  [data-size="md"] {
+    --control-h: var(--spacing-control-md);
+    --padding-x: var(--spacing-control-px-md);
+    --radius-control: var(--radius-control-md);
+  }
+
+  [data-size="lg"] {
+    --control-h: var(--spacing-control-lg);
+    --padding-x: var(--spacing-control-px-lg);
+    --radius-control: var(--radius-control-lg);
+  }
+
+}
+
+@layer components {
+
+  .button {
+    background-color: var(--background-color);
+    color: var(--color);
+    border-color: var(--border-color);
+    position: relative;
+    border-width: var(--border-width-control);
+    border-style: var(--border-style-control);
+    padding-inline: var(--padding-x);
+    border-radius: var(--radius-control);
+    transition: all 225ms ease-out;
+    height: var(--control-h);
+
+    & > * {
+      transition: color 225ms ease-out 75ms;
+    }
+
+    &:hover {
+      transform: translateY(-4px) scale(1.05);
+    }
+
+    &:active {
+      transform: translateY(4px);
+    }
+
+    &::after {
+        position: absolute;
+        content: "";
+        border-width: 2px;
+        border-style: solid;
+        border-color: transparent transparent transparent var(--color);
+        border-radius: 50%;
+        inset: 0;
+        margin: auto;
+        width: --spacing(6);
+        aspect-ratio: 1;
+        opacity: 0;
+        transition: opacity 150ms ease-in;
+        animation: var(--animate-spin);
+      }
+
+    &[data-icon-only] {
+      padding-inline: 0;
+      width: var(--control-h);
+    }
+
+    &[aria-disabled="true"] {
+      opacity: var(--opacity-disabled);
+      transform: none;
+    }
+
+
+    /* Icon-only buttons morph their icon into a spinner instead (see ButtonPlayground). */
+    &[aria-busy="true"]:not([data-icon-only]){
+      transition: all 225ms ease-in;
+      & > * {
+        transition: color 225ms ease-in;
+        color: transparent;
+      }
+      
+      &::after {
+        transition: opacity 150ms ease-out 75ms;
+        opacity: 100%;
+      }
+    }
+    
+  }
+
+  .button--primary {
+    --background-color: var(--background-color-primary);
+    --color: var(--text-color-primary);
+    --border-color: var(--border-color-primary);
+
+    &:not([aria-disabled="true"]) {
+      &:hover {
+        --background-color: var(--background-color-primary-hover);
+        --border-color: var(--border-color-primary-hover);
+      }
+
+      &:active {
+        --background-color: var(--background-color-primary-active);
+        --border-color: var(--border-color-primary-active);
+      }
+    }
+  }
+
+  .button--secondary {
+    --background-color: var(--background-color-secondary);
+    --color: var(--text-color-secondary);
+    --border-color: var(--border-color-secondary);
+
+    &:not([aria-disabled="true"]) {
+      &:hover {
+        --background-color: var(--background-color-secondary-hover);
+        --border-color: var(--border-color-secondary-hover);
+      }
+
+      &:active {
+        --background-color: var(--background-color-secondary-active);
+        --border-color: var(--border-color-secondary-active);
+      }
+    }
+  }
+
+  .button--ghost {
+    --background-color: var(--background-color-ghost);
+    --color: var(--text-color-ghost);
+    --border-color: var(--border-color-ghost);
+
+    &:not([aria-disabled="true"]) {
+      &:hover {
+        --background-color: var(--background-color-ghost-hover);
+      }
+
+      &:active {
+        --background-color: var(--background-color-ghost-active);
+      }
+    }
+  }
+
+  .button--danger {
+    --background-color: var(--background-color-danger-emphasis);
+    --color: var(--text-color-danger);
+    --border-color: var(--border-color-danger);
+
+    &:not([aria-disabled="true"]) {
+      &:hover {
+        --background-color: var(--background-color-danger-emphasis-hover);
+        --border-color: var(--border-color-danger-hover);
+      }
+
+      &:active {
+        --background-color: var(--background-color-danger-emphasis-active);
+        --border-color: var(--border-color-danger-active);
+      }
+    }
+  }
+
+  .text-display{
+    font-family: var(--font-markl), monospace;
+    font-size: 48px;
+    line-height: 110%;
+    font-weight: 700;
+    font-feature-settings: "ss01";
+  }
+
+  .text-headline{
+    font-family: var(--font-markl), monospace;
+    font-size: 30px;
+    line-height: 120%;
+    font-weight: 700;
+    font-feature-settings: "ss01";
+    letter-spacing: 2%;
+  }
+
+  .text-title{
+    font-family: var(--font-markl), monospace;
+    font-size: 23px;
+    line-height: 130%;
+    font-weight: 700;
+    font-feature-settings: "ss01";
+    letter-spacing: 5%;
+  }
+
+  .text-body{
+    font-family: var(--font-ethos), sans-serif;
+    font-size: 18px;
+    line-height: 150%;
+    font-weight: 500;
+    letter-spacing: 1%;
+  }
+
+  .text-label{
+    font-family: var(--font-ethos), sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 6%;
+  }
+
+  .text-button{
+    font-family: var(--font-markl), monospace;
+    font-size: 18px;
+    line-height: 150%;
+    font-weight: 700;
+    letter-spacing: 1%;
+  }
+
+  .typewriter{
+    white-space: nowrap; /* Prevents the text from wrapping since the size isn't full width*/
+    display: inline-block;
+    /* 2s alternate = 4s type+erase cycle; must match the 4000ms word swap in Typewriter.tsx
+       so the word changes while the width is at 0 */
+    animation: typing 2s steps(20) alternate infinite;
+  }
+
+  .typewriter-blink {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    width: 0;
+    animation: 4s typing 2s linear forwards;
+  }
+
+  .typewriter-blink::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 1px;
+    height: 100%;
+    content: "";
+    background-color: var(--color-brand-light-blue);
+    animation: blink 1s steps(1) infinite;
+  }
+
+  @keyframes typing {
+    0% { width: 0;}
+    10% { width: 0;}
+    80% { width: calc((var(--count) * 0.91ch));}
+    100% { width: calc((var(--count) * 0.91ch));}
+  }
+
+  @keyframes blink {
+    50% {opacity: 0;}
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
