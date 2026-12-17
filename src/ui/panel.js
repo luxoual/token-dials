@@ -248,16 +248,20 @@ function createPanel({ model, session, onRescan, onClose }) {
   }
 
   // ---- header
-  const btnRescan = h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Rescan page', title: 'Rescan page', text: '↻' });
+  const btnUndo = h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Undo', title: 'Undo (⌘Z)', text: '↶' });
+  const btnRedo = h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Redo', title: 'Redo (⇧⌘Z)', text: '↷' });
+  const btnReset = h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Reset all', title: 'Reset all to the page’s original colors', text: '⟲' });
   const btnCollapse = h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Collapse', title: 'Collapse (Alt+T hides)', text: '–' });
   const btnClose = h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Close', title: 'Close', text: '×' });
   const head = h('div', { class: 'head' },
     h('span', { class: 'mark', 'aria-hidden': 'true' }),
     h('h2', { class: 'title', text: 'Token Dials' }),
     compareBadge,
-    btnRescan, btnCollapse, btnClose,
+    btnUndo, btnRedo, btnReset, h('span', { class: 'head-sep', 'aria-hidden': 'true' }), btnCollapse, btnClose,
   );
-  btnRescan.addEventListener('click', () => { flushSave(); onRescan && onRescan(); });
+  btnUndo.addEventListener('click', () => undo());
+  btnRedo.addEventListener('click', () => redo());
+  btnReset.addEventListener('click', () => resetAllChanges());
   btnCollapse.addEventListener('click', () => setCollapsed(true));
   btnClose.addEventListener('click', () => { flushSave(); onClose ? onClose() : unmount(); });
 
@@ -859,14 +863,7 @@ function createPanel({ model, session, onRescan, onClose }) {
       return b;
     };
     const resetAll = h('button', { class: 'btn btn-danger', type: 'button', text: 'Reset all', disabled: !names.length });
-    resetAll.addEventListener('click', () => {
-      session.reset();
-      for (const st of ramps) clearRampState(st);
-      if (session.rampParams) session.rampParams.clear();
-      ovCache = null;
-      scheduleSave();
-      renderBody();
-    });
+    resetAll.addEventListener('click', () => resetAllChanges());
 
     body.append(h('div', { class: 'export' },
       h('p', { class: 'hint', text: names.length ? 'Hand these to an agent to make them real.' : 'Nothing to export yet.' }),
@@ -902,6 +899,7 @@ function createPanel({ model, session, onRescan, onClose }) {
   // and painting is cheap (background swaps on ~11 swatches per ramp).
   function onSessionChange() {
     ovCache = null;
+    if (!restoring) noteEdit();
     if (ui.tab === 'changes') {
       const focusedLabel = root.activeElement?.getAttribute?.('aria-label');
       renderBody();
@@ -914,6 +912,109 @@ function createPanel({ model, session, onRescan, onClose }) {
       updateBadges();
     }
   }
+  // ------------------------------------------------------------ history
+  // Snapshots of {overrides, dial params}. A burst of edits (one slider drag)
+  // becomes a single step once things go quiet for HISTORY_IDLE ms. Lives on
+  // the session so it survives closing/reopening the panel.
+  const HISTORY_IDLE = 350;
+  const hist = (session.__history ||= { undo: [], redo: [], stable: null, idle: 0 });
+  const snap = () => ({
+    ov: { ...(session.overrides() || {}) },
+    params: session.rampParams ? JSON.parse(JSON.stringify(Object.fromEntries(session.rampParams))) : {},
+  });
+  const sameSnap = (a, b) => JSON.stringify(a.ov) === JSON.stringify(b.ov) && JSON.stringify(a.params) === JSON.stringify(b.params);
+  if (!hist.stable) hist.stable = snap();
+  let restoring = false;
+
+  function noteEdit() {
+    clearTimeout(hist.idle);
+    hist.idle = setTimeout(commitHistory, HISTORY_IDLE);
+    syncHistoryButtons(true);
+  }
+  function commitHistory() {
+    clearTimeout(hist.idle);
+    hist.idle = 0;
+    const cur = snap();
+    if (!sameSnap(cur, hist.stable)) {
+      hist.undo.push(hist.stable);
+      if (hist.undo.length > 200) hist.undo.shift();
+      hist.redo.length = 0;
+      hist.stable = cur;
+    }
+    syncHistoryButtons();
+  }
+  function restore(state) {
+    restoring = true;
+    try {
+      if (raf) { cancelAnimationFrame(raf.id); clearTimeout(raf.to); raf = 0; dirty.clear(); }
+      session.reset();
+      if (session.rampParams) {
+        session.rampParams.clear();
+        for (const [k, v] of Object.entries(state.params)) session.rampParams.set(k, { ...v });
+      }
+      if (Object.keys(state.ov).length) session.setMany(state.ov);
+      for (const st of ramps) { st.params = null; st.built = null; st.touched = false; }
+    } finally { restoring = false; }
+    ovCache = null;
+    scheduleSave();
+    renderBody();
+    syncHistoryButtons();
+  }
+  function undo() {
+    if (hist.idle) commitHistory();
+    if (!hist.undo.length) return false;
+    hist.redo.push(hist.stable);
+    hist.stable = hist.undo.pop();
+    restore(hist.stable);
+    return true;
+  }
+  function redo() {
+    if (hist.idle) commitHistory();
+    if (!hist.redo.length) return false;
+    hist.undo.push(hist.stable);
+    hist.stable = hist.redo.pop();
+    restore(hist.stable);
+    return true;
+  }
+  function resetAllChanges() {
+    if (raf) { cancelAnimationFrame(raf.id); clearTimeout(raf.to); raf = 0; dirty.clear(); }
+    session.reset();
+    for (const st of ramps) clearRampState(st);
+    if (session.rampParams) session.rampParams.clear();
+    ovCache = null;
+    scheduleSave();
+    renderBody();
+    commitHistory(); // one undoable step
+  }
+  function syncHistoryButtons(pending = false) {
+    btnUndo.disabled = !(hist.undo.length || pending || hist.idle);
+    btnRedo.disabled = !hist.redo.length || pending;
+    btnReset.disabled = !Object.keys(session.overrides() || {}).length && !pending;
+  }
+
+  // ⌘Z / ⇧⌘Z / Ctrl+Y — inside the panel, or on the page when focus isn't in a field.
+  const historyKey = (e) => {
+    const mod = e.metaKey || e.ctrlKey;
+    if (!mod || e.altKey) return false;
+    const k = e.key.toLowerCase();
+    if (k === 'z') return e.shiftKey ? 'redo' : 'undo';
+    if (k === 'y' && e.ctrlKey && !e.metaKey) return 'redo';
+    return false;
+  };
+  const onHistoryKey = (e) => {
+    const action = historyKey(e);
+    if (!action) return;
+    const target = e.composedPath()[0];
+    if (isEditable(target) && !(target.type === 'range' || target.type === 'color')) return; // native text undo
+    const can = action === 'undo' ? (hist.undo.length || hist.idle) : hist.redo.length;
+    if (!can) return;
+    e.preventDefault();
+    e.stopPropagation();
+    action === 'undo' ? undo() : redo();
+  };
+  listen(window, 'keydown', onHistoryKey, true);
+
+  syncHistoryButtons();
   const unsub = session.onChange(onSessionChange);
   if (typeof unsub === 'function') cleanups.push(unsub);
 

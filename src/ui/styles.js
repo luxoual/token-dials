@@ -108,7 +108,9 @@ export const CSS = /* css */ `
   cursor: pointer;
   padding: 0;
 }
-.icon-btn:hover { background: var(--btn-hover); color: var(--fg); }
+.icon-btn:hover:not(:disabled) { background: var(--btn-hover); color: var(--fg); }
+.icon-btn:disabled { opacity: .35; cursor: default; }
+.head-sep { width: 1px; height: 14px; background: var(--line-mid); margin: 0 2px; }
 
 /* ---------------------------------- tabs --------------------------------- */
 .tabs {
