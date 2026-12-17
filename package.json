@@ -2,6 +2,7 @@
   "name": "token-dials",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "build": "esbuild src/index.js --bundle --format=iife --outfile=dist/token-dials.js && cp dist/token-dials.js extension/token-dials.js",
