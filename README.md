@@ -3,7 +3,8 @@
 An overlay panel for tweaking a site's design tokens while you look at the
 site. It reads the CSS custom properties on the page you're on, groups color
 primitives into ramps (`--color-blue-50` … `--color-blue-950`), and lets you
-reshape a whole ramp with a few plain-language dials. You can also change one
+reshape a whole ramp with a few OKLCH dials (hue, chroma, lightness range,
+chroma peak and falloff, hue shift), each with a one-line tooltip. You can also change one
 color and watch the rest of the ramp follow. Every change shows up live on the
 page through your semantic and component tokens. When it looks right, copy the
 diff (for an agent, as CSS or as JSON) and have the source updated. It never
@@ -49,6 +50,26 @@ The skill just makes it more careful: paste it and say "apply these token change
 each token's definition (CSS, Tailwind v4 `@theme`, SCSS, JS/TS objects or
 tokens.json), keeps the file's color format (hex or oklch), changes only the
 listed tokens and checks the result.
+
+## Keys
+
+| Key | Does |
+| --- | --- |
+| Alt+Shift+T | Open/close (extension) |
+| Alt+T | Open/close (once loaded on the page) |
+| ⌘Z / ⇧⌘Z (Ctrl+Z / Ctrl+Y) | Undo / redo. A whole slider drag is one step. |
+| Hold `\` | Compare with the page's original colors |
+
+The panel re-reads tokens by itself when the page's CSS changes (HMR, route
+changes), keeping your edits. Header ⟲ resets everything (and is undoable).
+
+## Limits
+
+- Colors only for now.
+- Tailwind v4 drops unused vars. Partial ramps on the 50–950 scale are filled
+  in and exported whole; ramps the page never uses don't show up.
+- `@theme inline` bakes values into utilities, so those won't update live.
+- Vars defined inside other components' shadow roots aren't read.
 
 ## Development
 

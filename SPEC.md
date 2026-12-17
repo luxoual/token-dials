@@ -147,6 +147,8 @@ option to emit oklch.
   `z-index: 2147483646`, shadow root mode `open`.
 - Panel: 340px wide, right side, draggable by header, collapsible to a pill.
   Remember position/collapsed in localStorage. Shortcut: `Alt+T` toggles.
+  Header: undo, redo, reset all, collapse, close. ⌘Z/⇧⌘Z undo/redo (a
+  slider drag = one step). Tokens re-scan automatically when page CSS changes.
 - Views (simple tabs at top): **Ramps** (default) · **Changes** (diff + export).
   (Later: Semantic map, Type, Space.)
 - **Ramps view**: list of ramps, each a compact row: name + strip of swatches.
