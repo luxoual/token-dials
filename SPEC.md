@@ -6,9 +6,9 @@ plain-language dials, shows the change live on the page, and exports the diff
 for an agent to implement.
 
 ## Principles
-- **No jargon in the UI.** Every label is everyday words. Color-theory terms
-  appear only in optional one-line "learn" tips (e.g. Vividness tip: "Color
-  people call this *chroma*.").
+- **Real terms, short tips.** Labels use standard color terms (Hue, Chroma,
+  lightness) — the user knows HSL/LCH. Every dial has a "?" tooltip explaining
+  it in one plain sentence.
 - **Short.** No label > 3 words. No tip > ~14 words.
 - **Zero setup.** Works on any page that uses CSS variables. No config file.
 - **Zero runtime deps.** Vanilla JS ES modules, bundled by esbuild to one IIFE

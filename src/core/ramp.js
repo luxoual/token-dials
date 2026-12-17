@@ -319,11 +319,11 @@ export function fitRamp(colors, { polish = true, scale } = {}) {
    Dials: plain-language controls mapped to buildRamp params.
 ------------------------------------------------------------------ */
 export const DIALS = [
-  { key: 'H',           label: 'Color',         min: 0,   max: 360,  step: 1,     tip: 'Where it sits on the color wheel. Called *hue*.' },
-  { key: 'C',           label: 'Vividness',     min: 0,   max: 0.37, step: 0.001, tip: 'Gray at 0, intense at max. Called *chroma*.' },
-  { key: 'lMax',        label: 'Lightest step', min: 0.5, max: 1,    step: 0.005, tip: 'How close the top step gets to white.' },
-  { key: 'lMin',        label: 'Darkest step',  min: 0,   max: 0.5,  step: 0.005, tip: 'How close the bottom step gets to black.' },
-  { key: 'chromaPeak',  label: 'Most vivid at', min: 0,   max: 1,    step: 0.1,   tip: 'Which step is the most colorful.', format: 'stop' },
-  { key: 'chromaCurve', label: 'Fade at ends',  min: 0,   max: 1,    step: 0.01,  tip: '0 keeps every step equally vivid. 1 fades the ends toward gray.' },
-  { key: 'hueShift',    label: 'Hue drift',     min: -60, max: 60,   step: 1,     tip: 'Turns the color slightly from light to dark. Warm darks feel richer.' },
+  { key: 'H',           label: 'Hue',            min: 0,   max: 360,  step: 1,     tip: 'Angle on the color wheel. Red ≈ 25°, green ≈ 145°, blue ≈ 260°.' },
+  { key: 'C',           label: 'Chroma',         min: 0,   max: 0.37, step: 0.001, tip: 'How colorful. 0 is gray. Like saturation, but even across hues.' },
+  { key: 'lMax',        label: 'Max lightness',  min: 0.5, max: 1,    step: 0.005, tip: 'OKLCH L of the lightest step. 100% is white.' },
+  { key: 'lMin',        label: 'Min lightness',  min: 0,   max: 0.5,  step: 0.005, tip: 'OKLCH L of the darkest step. 0% is black.' },
+  { key: 'chromaPeak',  label: 'Chroma peak',    min: 0,   max: 1,    step: 0.1,   tip: 'The step with the most chroma. The rest taper away from it.', format: 'stop' },
+  { key: 'chromaCurve', label: 'Chroma falloff', min: 0,   max: 1,    step: 0.01,  tip: '0 keeps chroma flat across steps. 1 fades the ends toward gray.' },
+  { key: 'hueShift',    label: 'Hue shift',      min: -60, max: 60,   step: 1,     tip: 'Rotates hue from light to dark. Warmer darks often feel richer.' },
 ];

@@ -124,6 +124,12 @@ async function copyText(text) {
   return ok;
 }
 
+// "L 0.72 C 0.124 H 160" readout for swatch tooltips.
+function lchText(hex) {
+  const c = parseColor(hex || '');
+  return c ? `L ${c.L.toFixed(2)} C ${c.C.toFixed(3)} H ${Math.round(c.H)}` : '';
+}
+
 // Per-dial value formatting. Plain numbers people can read at a glance.
 function fmtDial(key, v, ctx) {
   switch (key) {
@@ -800,7 +806,7 @@ function createPanel({ model, session, onRescan, onClose }) {
       const tok = st.ramp.tokens[i];
       const ghost = isGhost(st, tok);
       sw.classList.toggle('is-ghost', ghost);
-      sw.title = `${tok}\n${hex}${clipped ? '\n▲ toned down to fit screens' : ''}${ghost ? '\nNot used on this page. Filled in to match.' : ''}`;
+      sw.title = `${tok}\n${hex}  ${lchText(hex)}${clipped ? '\n▲ toned down to fit screens' : ''}${ghost ? '\nNot used on this page. Filled in to match.' : ''}`;
     });
     r.clipHint.hidden = !anyClip;
     r.contrastVal.textContent = `Text-safe on white: ${fmtRanges(labels, onWhite)}`;

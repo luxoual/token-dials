@@ -285,7 +285,7 @@ export const CSS = /* css */ `
 .dial { margin: 0 0 6px; }
 .dial-row {
   display: grid;
-  grid-template-columns: 98px 16px minmax(0, 1fr) 44px;
+  grid-template-columns: 106px 16px minmax(0, 1fr) 44px;
   align-items: center;
   gap: 6px;
   min-height: 22px;
