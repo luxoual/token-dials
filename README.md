@@ -72,7 +72,6 @@ changes), keeping your edits. Header ⟲ resets everything (and is undoable).
 npm run build    # bundle to dist/token-dials.js and copy to extension/
 npm run watch    # rebuild on change (dist only; run build to refresh extension/)
 npm test         # node --test test/
-open demo/index.html   # test page using the portfolio token system
 node scripts/make-icons.js   # regenerate extension icons (no deps)
 ```
 
@@ -87,6 +86,5 @@ node scripts/make-icons.js   # regenerate extension icons (no deps)
 | `src/ui/panel.js`, `styles.js` | The overlay, in a Shadow DOM so page CSS and panel CSS never mix |
 | `src/index.js` | Entry point: `window.TokenDials` |
 | `extension/` | Chrome MV3 extension that injects the bundle into the page (main world) on click |
-| `demo/index.html` | Test page |
 
 See `SPEC.md` for the full design.
