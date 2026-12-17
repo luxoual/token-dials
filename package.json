@@ -1,0 +1,14 @@
+{
+  "name": "token-dials",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/index.js --bundle --format=iife --outfile=dist/token-dials.js && cp dist/token-dials.js extension/token-dials.js",
+    "watch": "esbuild src/index.js --bundle --format=iife --outfile=dist/token-dials.js --watch",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
