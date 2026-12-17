@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Token Dials</title>
+<style>
+  body { margin: 0; padding: 16px 18px; background: #0d0e10; color: #f2f4f8;
+         font: 12px/1.5 ui-monospace, "SF Mono", Menlo, monospace; min-width: 320px; }
+  label { display: flex; gap: 10px; align-items: center; cursor: pointer; }
+  input { accent-color: #a0bbf0; margin: 0; }
+  p { color: #7c818b; margin: 8px 0 0 24px; }
+  #msg { color: #ef7a7a; }
+</style>
+<label><input type="checkbox" id="always"> Always on for localhost</label>
+<p>Loads the panel on localhost and 127.0.0.1 so Alt+T works without clicking the icon.</p>
+<p id="msg"></p>
+<script type="module" src="options.js"></script>
